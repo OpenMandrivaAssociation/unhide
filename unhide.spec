@@ -1,6 +1,6 @@
 Name:           unhide
 Version:        20200120
-Release:        1
+Release:        2
 Summary:        Tool to find hidden processes and TCP/UDP ports from rootkits
 Group:          System/Configuration/Other
 License:        GPLv3+
