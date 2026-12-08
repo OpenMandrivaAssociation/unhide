@@ -1,12 +1,13 @@
 Name:           unhide
-Version:        20200120
-Release:        2
+Version:        20240510
+Release:        1
 Summary:        Tool to find hidden processes and TCP/UDP ports from rootkits
 Group:          System/Configuration/Other
 License:        GPLv3+
 URL:            https://www.unhide-forensics.info/
-#Source0:        http://downloads.sourceforge.net/project/%{name}/%{name}-%{version}.tgz
-Source0:	https://github.com/YJesus/Unhide/releases/download/%{version}/unhide_%{version}.tgz
+# 20240510 upstream tree. Debian snapshot of that release:
+# https://snapshot.debian.org/file/0abfab91dae83c9fbdc5de5f93fa142a5cb64f99
+Source0:	%{name}-%{version}.tar.gz
 BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}
 
 %description
@@ -30,20 +31,18 @@ Unhide-tcp identifies TCP/UDP ports that are listening but are not listed
 in /bin/netstat through brute forcing of all TCP/UDP ports available.
 
 %prep
-%setup -qc %{name}-%{version}
+%setup -q -n Unhide-%{version}
 
 %build
 gcc %{optflags} %{ldflags} -pthread unhide-linux*.c unhide-output.c -o unhide-linux
 gcc %{optflags} %{ldflags} unhide-tcp.c unhide-tcp-fast.c unhide-output.c -o unhide-tcp
 gcc %{optflags} %{ldflags} unhide_rb.c -o unhide_rb
-gcc %{optflags} %{ldflags} unhide-gids.c unhide-output.c -o unhide-gids
 %install
 
 # binaries
 install -Dp -m0755 unhide-linux %{buildroot}%{_sbindir}/unhide-linux
 install -Dp -m0755 unhide-tcp %{buildroot}%{_sbindir}/unhide-tcp
 install -Dp -m0755 unhide_rb %{buildroot}%{_sbindir}/unhide_rb
-install -Dp -m0755 unhide-gids %{buildroot}%{_sbindir}/unhide-gids
 
 # man pages
 install -d %{buildroot}%{_mandir}/man8
